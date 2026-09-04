@@ -2,8 +2,8 @@
 /**
  * ------------------------------------------------------------------------------
  * Plugin Name:		BBCode
- * Description:		Allows bb code to be used to format posts and pages.
- * Version:			2.1.7
+ * Description:		Allows users to use standard bbcodes in in place of HTML tags.
+ * Version:			2.1.8
  * Requires CP:		1.0
  * Requires PHP:	8.2
  * Author: 			azurecurve

@@ -32,6 +32,13 @@ add_action( 'admin_init', __NAMESPACE__ . '\\register_admin_scripts' );
 add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\\enqueue_admin_scripts' );
 add_action( 'init', __NAMESPACE__ . '\\register_frontend_styles' );
 add_filter( 'the_posts', __NAMESPACE__ . '\\check_for_shortcode' );
+// fallback: catch bbcode in comments missed by check_for_shortcode() (e.g.
+// custom/AJAX comment rendering), and enqueue styles. Priority 5 so this
+// runs before WordPress core's own do_shortcode callback (priority 11).
+add_filter( 'comment_text', __NAMESPACE__ . '\\enqueue_styles_if_comment_has_shortcode', 5 );
+// fallback: print the stylesheet in the footer if it was enqueued too late
+// (after wp_head) by the comment_text check above.
+add_action( 'wp_footer', __NAMESPACE__ . '\\maybe_print_footer_styles', 5 );
 
 	// add additional actions.
 
