@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------------------
  * Plugin Name:		BBCode
  * Description:		Allows users to use standard bbcodes in in place of HTML tags.
- * Version:			2.1.8
+ * Version:			2.1.9
  * Requires CP:		1.0
  * Requires PHP:	8.2
  * Author: 			azurecurve
